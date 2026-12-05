@@ -12,8 +12,9 @@ It adds API-key auth, per-key rate limiting, response caching, automatic provide
 ![ClickHouse](https://img.shields.io/badge/ClickHouse-analytics-FFCC01?logo=clickhouse&logoColor=black)
 ![Celery](https://img.shields.io/badge/Celery-RabbitMQ-37814A?logo=celery&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Vite-3178C6?logo=typescript&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[Demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#api-reference) · [Testing](#testing)
+[Demo](#demo) · [Features](#features) · [Architecture](#architecture) · [Quick start](#quick-start) · [API](#api-reference) · [Testing](#testing) · [License](#license)
 
 </div>
 
@@ -281,3 +282,7 @@ What is covered:
 - [ ] More providers (OpenAI, Anthropic, Mistral)
 - [ ] Token-based cost tracking and budgets per key
 - [ ] Per-plan rate limits configurable from the portal
+
+## License
+
+Released under the [MIT License](LICENSE).
