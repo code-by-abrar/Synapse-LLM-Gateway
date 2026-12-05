@@ -1,3 +1,7 @@
+
+
+
+
 <div align="center">
 
 # Synapse LLM Gateway
@@ -23,7 +27,7 @@ It adds API-key auth, per-key rate limiting, response caching, automatic provide
 Point any OpenAI client at `/v1/chat/completions` with a gateway key and the gateway does the rest. Requests go to **Groq** first. If Groq fails, a **circuit breaker** sends them to **Google Gemini**, and the response is translated back to the OpenAI format, so the client never sees the switch. Every request is logged through an async **Celery → Redis → ClickHouse** pipeline and shown in a self-serve **developer portal**.
 
 ## Demo
-
+https://github.com/user-attachments/assets/29769f61-c391-4d13-af49-ef7a7915b49f
 <!--
   To play the video inline on GitHub: edit this README on github.com, drag
   demo/llm_gateway_demo_16x9.mp4 into the editor, and paste the generated
