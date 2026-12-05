@@ -1,0 +1,53 @@
+# ── Secrets ─────────────────────────────────────────────
+# Real API keys live in .env and must never be committed.
+.env
+.env.*
+!.env.example
+
+# ── Python ──────────────────────────────────────────────
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ── Celery ──────────────────────────────────────────────
+celerybeat-schedule*
+celerybeat.pid
+
+# ── Frontend (developer portal) ─────────────────────────
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Logs & load-test reports ────────────────────────────
+*.log
+locust_*.csv
+locust_*.html
+
+# ── Demo recordings ─────────────────────────────────────
+# Only the 16:9 demo is published; other cuts stay local.
+demo/*
+!demo/llm_gateway_demo_16x9.mp4
+
+# ── Editor / OS ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

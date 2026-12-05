@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Testing & load testing
+pytest==9.1.1
+pytest-asyncio==1.4.0
+locust==2.44.4
+requests==2.34.2

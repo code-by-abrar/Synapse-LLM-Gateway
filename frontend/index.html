@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Synapse Gateway - Enterprise-grade distributed LLM routing matrix for managing AI API keys, monitoring telemetry, and routing intelligence.">
+    <title>Synapse Gateway — LLM Routing Matrix</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  1. AUTHENTICATION PANEL                        -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="auth-panel" class="panel active login-state">
+
+            <!-- Animated Background Orbs -->
+            <div class="auth-bg-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+
+            <!-- Grid Pattern Overlay -->
+            <div class="auth-grid-overlay"></div>
+
+            <!-- Left: Branding Section -->
+            <div class="auth-left-section">
+                <div class="auth-brand-panel">
+                    <div class="auth-logo-mark">
+                        <div class="logo-hexagon">
+                            <div class="logo-hex-inner"></div>
+                        </div>
+                    </div>
+
+                    <div class="auth-brand-text">
+                        <h1 class="auth-brand-name">SYNAPSE</h1>
+                        <span class="auth-brand-tag">GATEWAY</span>
+                    </div>
+
+                    <p class="auth-brand-desc">
+                        Next-Generation AI Routing Matrix.<br>
+                        Seamlessly orchestrate, secure, and accelerate<br>
+                        your large language model infrastructure.
+                    </p>
+
+                    <div class="auth-feature-list">
+                        <div class="auth-feature-item">
+                            <span class="feat-dot"></span>
+                            <span><strong>Smart Routing:</strong> Groq &amp; Gemini multi-provider balancing</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <span class="feat-dot"></span>
+                            <span><strong>Response Caching:</strong> Redis-backed, per-user cache</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <span class="feat-dot"></span>
+                            <span><strong>Live Telemetry:</strong> ClickHouse analytical stream</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <span class="feat-dot"></span>
+                            <span><strong>Zero-Trust Security:</strong> Granular sliding-window rate limits</span>
+                        </div>
+                        <div class="auth-feature-item">
+                            <span class="feat-dot"></span>
+                            <span><strong>High Availability:</strong> Fault-tolerant load distribution</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Right: Form Section -->
+            <div class="auth-right-section">
+                <div class="auth-form-card">
+                    <!-- Card Header -->
+                    <div class="auth-card-header">
+                        <div class="auth-mode-indicator">
+                            <span class="mode-dot"></span>
+                            <span id="auth-mode-label" class="mode-label">SECURE LOGIN</span>
+                        </div>
+                        <h2 class="auth-card-title" id="auth-card-title">Welcome back</h2>
+                        <p class="auth-card-sub" id="auth-card-sub">Enter your credentials to access the gateway portal.</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="auth-form" class="auth-form" autocomplete="off">
+                        <div class="form-field" id="field-email">
+                            <label for="auth-email" class="field-label">Email Address</label>
+                            <div class="field-input-wrap">
+                                <i data-lucide="mail" class="field-icon"></i>
+                                <input type="email" id="auth-email" class="field-input" required placeholder="admin@gateway.io">
+                            </div>
+                        </div>
+
+                        <div class="form-field" id="field-password">
+                            <label for="auth-password" class="field-label">Password</label>
+                            <div class="field-input-wrap">
+                                <i data-lucide="lock" class="field-icon"></i>
+                                <input type="password" id="auth-password" class="field-input" required placeholder="••••••••••">
+                            </div>
+                        </div>
+
+                        <div class="form-field" id="confirm-password-group">
+                            <label for="auth-confirm-password" class="field-label">Confirm Password</label>
+                            <div class="field-input-wrap">
+                                <i data-lucide="shield" class="field-icon"></i>
+                                <input type="password" id="auth-confirm-password" class="field-input" placeholder="••••••••••">
+                            </div>
+                        </div>
+
+                        <!-- Error Display -->
+                        <div id="auth-error-wrap" class="auth-error-wrap" style="display:none;">
+                            <i data-lucide="alert-circle" class="err-icon"></i>
+                            <p id="auth-error" class="auth-error-text"></p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="auth-submit-btn" class="auth-submit-btn">
+                            <span class="btn-label">LOGIN</span>
+                            <span class="btn-arrow">
+                                <i data-lucide="arrow-right"></i>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Footer Links -->
+                    <div class="auth-form-footer">
+                        <a href="#" id="auth-recover-link" class="auth-text-link">Forgot your password?</a>
+                        <div class="auth-divider"></div>
+                        <a href="#" id="auth-toggle-link" class="auth-toggle-link">
+                            Don't have an account? <strong>Register here</strong>
+                        </a>
+                        <div class="auth-divider"></div>
+                        <!-- Auth inline theme switcher -->
+                        <div class="auth-theme-row">
+                            <span class="auth-theme-row-label">
+                                <i data-lucide="palette"></i>
+                                THEME
+                            </span>
+                            <div class="auth-theme-pills" id="auth-theme-options"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  2. MAIN PORTAL LAYOUT                          -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="portal-layout" class="panel">
+            <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar" id="sidebar">
+                <!-- Brand -->
+                <div class="sidebar-brand">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-hex">
+                            <div class="sidebar-logo-inner"></div>
+                        </div>
+                    </div>
+                    <div class="sidebar-brand-text">
+                        <span class="sidebar-name">SYNAPSE</span>
+                        <span class="sidebar-sub">GATEWAY</span>
+                    </div>
+                </div>
+
+                <!-- Nav Section -->
+                <div class="sidebar-nav-label">NAVIGATION</div>
+                <nav class="nav-menu" role="navigation" aria-label="Main navigation">
+                    <button class="nav-item active" data-tab="overview" id="nav-overview" aria-current="page">
+                        <span class="nav-icon-wrap">
+                            <i data-lucide="layout-dashboard"></i>
+                        </span>
+                        <span class="nav-label">Overview</span>
+                        <span class="nav-active-pill"></span>
+                    </button>
+                    <button class="nav-item" data-tab="keys" id="nav-keys">
+                        <span class="nav-icon-wrap">
+                            <i data-lucide="key-round"></i>
+                        </span>
+                        <span class="nav-label">API Keys</span>
+                        <span class="nav-active-pill"></span>
+                    </button>
+                    <button class="nav-item" data-tab="logs" id="nav-logs">
+                        <span class="nav-icon-wrap">
+                            <i data-lucide="terminal"></i>
+                        </span>
+                        <span class="nav-label">Live Logs</span>
+                        <span class="nav-active-pill"></span>
+                    </button>
+                </nav>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <div class="sidebar-user-card">
+                        <div class="sidebar-avatar">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <div class="sidebar-user-info">
+                            <span id="user-email-display" class="sidebar-user-email">user@domain.com</span>
+                            <span class="sidebar-user-role">PORTAL ADMIN</span>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn-logout" title="Logout">
+                        <i data-lucide="log-out"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content" id="main-content">
+
+                <!-- Topbar Header -->
+                <header class="topbar">
+                    <div class="topbar-left">
+                        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">
+                            <i data-lucide="menu"></i>
+                        </button>
+                        <div class="topbar-status">
+                            <span class="status-pulse"></span>
+                            <span class="status-text">GATEWAY ONLINE</span>
+                        </div>
+                    </div>
+                    <div class="topbar-right">
+                        <div class="topbar-time" id="topbar-time"></div>
+
+                        <!-- ── Theme Picker ── -->
+                        <div class="theme-picker" id="theme-picker">
+                            <button class="theme-picker-trigger" id="theme-picker-trigger"
+                                    aria-haspopup="listbox" aria-expanded="false"
+                                    title="Change appearance">
+                                <div class="theme-trigger-swatches" id="theme-trigger-swatches"></div>
+                                <span class="theme-trigger-label" id="theme-trigger-label">Dark</span>
+                                <i data-lucide="chevron-down" class="theme-trigger-chevron"></i>
+                            </button>
+
+                            <div class="theme-picker-panel" id="theme-picker-panel" role="listbox" aria-label="Select theme">
+                                <div class="theme-panel-header">
+                                    <i data-lucide="palette"></i>
+                                    <span>APPEARANCE</span>
+                                </div>
+                                <div id="theme-options-list"></div>
+                                <div class="theme-panel-footer">
+                                    Preference saved automatically
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="topbar-user">
+                            <i data-lucide="user-circle"></i>
+                            <span id="topbar-email">user@domain.com</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Canvas -->
+                <div class="dashboard-canvas">
+
+                    <!-- ══════════════════════════════════ -->
+                    <!--  TAB 1: OVERVIEW / DASHBOARD       -->
+                    <!-- ══════════════════════════════════ -->
+                    <section id="tab-overview" class="tab-content active" aria-label="System Overview">
+                        <div class="page-header">
+                            <div class="page-header-left">
+                                <div class="page-eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    SYSTEM MONITOR
+                                </div>
+                                <h1 class="page-title">Gateway Overview</h1>
+                                <p class="page-subtitle">Real-time metrics and performance insights for the LLM routing layer.</p>
+                            </div>
+                            <div class="page-header-right">
+                                <div class="refresh-badge" id="last-refreshed">
+                                    <i data-lucide="refresh-cw"></i>
+                                    <span>Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KPI Metrics Grid -->
+                        <div class="metrics-grid">
+                            <div class="metric-card" id="kpi-requests">
+                                <div class="metric-card-glow"></div>
+                                <div class="metric-header">
+                                    <span class="metric-icon-wrap cyan">
+                                        <i data-lucide="activity"></i>
+                                    </span>
+                                    <span class="metric-trend up" title="Trend">
+                                        <i data-lucide="trending-up"></i>
+                                    </span>
+                                </div>
+                                <div class="metric-value font-mono" id="stat-total-requests">—</div>
+                                <div class="metric-label">Total Requests</div>
+                                <div class="metric-sub">Last 24 hours</div>
+                            </div>
+
+                            <div class="metric-card" id="kpi-latency">
+                                <div class="metric-card-glow purple"></div>
+                                <div class="metric-header">
+                                    <span class="metric-icon-wrap purple">
+                                        <i data-lucide="clock"></i>
+                                    </span>
+                                </div>
+                                <div class="metric-value font-mono"><span id="stat-avg-latency">—</span><span class="metric-unit">ms</span></div>
+                                <div class="metric-label">Average Latency</div>
+                                <div class="metric-sub">Groq / Gemini blend</div>
+                            </div>
+
+                            <div class="metric-card" id="kpi-cache">
+                                <div class="metric-card-glow amber"></div>
+                                <div class="metric-header">
+                                    <span class="metric-icon-wrap amber">
+                                        <i data-lucide="database"></i>
+                                    </span>
+                                </div>
+                                <div class="metric-value font-mono"><span id="stat-cache-rate">—</span><span class="metric-unit">%</span></div>
+                                <div class="metric-label">Cache Hit Rate</div>
+                                <div class="metric-sub">Served from Redis cache</div>
+                            </div>
+
+                            <div class="metric-card" id="kpi-keys">
+                                <div class="metric-card-glow green"></div>
+                                <div class="metric-header">
+                                    <span class="metric-icon-wrap green">
+                                        <i data-lucide="shield-check"></i>
+                                    </span>
+                                </div>
+                                <div class="metric-value font-mono" id="stat-active-keys">—</div>
+                                <div class="metric-label">Active Keys</div>
+                                <div class="metric-sub">Authorised credentials</div>
+                            </div>
+                        </div>
+
+                        <!-- Charts -->
+                        <div class="charts-grid">
+                            <div class="chart-card chart-large">
+                                <div class="chart-card-header">
+                                    <div>
+                                        <div class="chart-label">STREAM VOLUME</div>
+                                        <h3 class="chart-title">Requests Per Hour</h3>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <span class="legend-dot cyan"></span>
+                                        <span class="legend-text">RPS throughput</span>
+                                    </div>
+                                </div>
+                                <div class="chart-wrapper">
+                                    <canvas id="chart-volume" aria-label="Request volume chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="chart-card">
+                                <div class="chart-card-header">
+                                    <div>
+                                        <div class="chart-label">PERFORMANCE</div>
+                                        <h3 class="chart-title">Latency Spread</h3>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <span class="legend-dot purple"></span>
+                                        <span class="legend-text">ms per request</span>
+                                    </div>
+                                </div>
+                                <div class="chart-wrapper">
+                                    <canvas id="chart-latency" aria-label="Latency distribution chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ══════════════════════════════════ -->
+                    <!--  TAB 2: API KEYS MANAGER           -->
+                    <!-- ══════════════════════════════════ -->
+                    <section id="tab-keys" class="tab-content" aria-label="API Keys Manager">
+                        <div class="page-header">
+                            <div class="page-header-left">
+                                <div class="page-eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    CREDENTIALS
+                                </div>
+                                <h1 class="page-title">API Key Manager</h1>
+                                <p class="page-subtitle">Generate, manage and revoke API credentials for gateway access.</p>
+                            </div>
+                            <div class="page-header-right">
+                                <button id="create-key-btn" class="btn-primary" aria-label="Generate new API key">
+                                    <i data-lucide="plus"></i>
+                                    <span>Generate Key</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-card">
+                            <div class="table-card-header">
+                                <div class="table-card-title">
+                                    <i data-lucide="key-round"></i>
+                                    <span>Active Credentials</span>
+                                </div>
+                                <div class="table-card-meta font-mono" id="keys-count-label">Loading...</div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table" id="keys-table">
+                                    <thead>
+                                        <tr>
+                                            <th>KEYWAY HASH</th>
+                                            <th>RATE LIMIT</th>
+                                            <th>CREATED</th>
+                                            <th>STATUS</th>
+                                            <th>ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="keys-table-body">
+                                        <tr>
+                                            <td colspan="5" class="table-empty">
+                                                <div class="empty-state">
+                                                    <div class="empty-icon">
+                                                        <i data-lucide="loader-2" class="spin-icon"></i>
+                                                    </div>
+                                                    <span>Querying credential store...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ══════════════════════════════════ -->
+                    <!--  TAB 3: LIVE LOGS / TELEMETRY      -->
+                    <!-- ══════════════════════════════════ -->
+                    <section id="tab-logs" class="tab-content" aria-label="Live Telemetry Logs">
+                        <div class="page-header">
+                            <div class="page-header-left">
+                                <div class="page-eyebrow">
+                                    <span class="eyebrow-dot"></span>
+                                    TELEMETRY
+                                </div>
+                                <h1 class="page-title">Live Logs</h1>
+                                <p class="page-subtitle">Real-time request telemetry streamed from the ClickHouse analytical layer.</p>
+                            </div>
+                            <div class="page-header-right">
+                                <div class="log-stream-badge">
+                                    <span class="stream-pulse"></span>
+                                    <span>LIVE STREAM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-card terminal-card">
+                            <div class="table-card-header terminal-header">
+                                <div class="terminal-controls">
+                                    <span class="term-dot term-red"></span>
+                                    <span class="term-dot term-yellow"></span>
+                                    <span class="term-dot term-green"></span>
+                                    <span class="term-title font-mono">synapse-telemetry-stream</span>
+                                </div>
+                                <div class="table-card-meta font-mono" id="logs-count-label">Loading...</div>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table logs-table font-mono" id="logs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>TIMESTAMP</th>
+                                            <th>MODEL</th>
+                                            <th>TOKENS (P/C/T)</th>
+                                            <th>LATENCY</th>
+                                            <th>CODE</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="logs-table-body">
+                                        <tr>
+                                            <td colspan="6" class="table-empty">
+                                                <div class="empty-state">
+                                                    <div class="empty-icon">
+                                                        <i data-lucide="loader-2" class="spin-icon"></i>
+                                                    </div>
+                                                    <span>Connecting to analytical stream...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                </div><!-- /.dashboard-canvas -->
+            </main>
+        </div><!-- /#portal-layout -->
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  3. KEY GENERATION MODAL                        -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="key-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <i data-lucide="key-round"></i>
+                    </div>
+                    <div>
+                        <h2 id="modal-title" class="modal-title">Generate New Credential</h2>
+                        <p class="modal-sub">Configure rate limits for this API keyway</p>
+                    </div>
+                    <button id="close-modal-btn" class="modal-close-btn" aria-label="Close modal">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <form id="key-form">
+                    <div class="modal-field" style="display: none;">
+                        <!-- Rate limit input removed; controlled via backend -->
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="close-modal-btn-2" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i data-lucide="sparkles"></i>
+                            <span>Generate Key</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════ -->
+        <!--  4. TOAST NOTIFICATIONS                         -->
+        <!-- ═══════════════════════════════════════════════ -->
+        <div id="toast" class="toast" role="status" aria-live="polite">
+            <i data-lucide="check-circle" class="toast-icon"></i>
+            <span id="toast-text">Action completed</span>
+        </div>
+
+    </div><!-- /#app -->
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

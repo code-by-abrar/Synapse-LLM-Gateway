@@ -1,0 +1,57 @@
+
+services:
+  # 1. PostgreSQL: Users aur API Keys store karne ke liye
+  postgres:
+    image: postgres:15-alpine
+    container_name: gateway_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+      POSTGRES_DB: gateway_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # 2. Redis: Auth caching aur Rate Limiting ke liye
+  redis:
+    image: redis:7-alpine
+    container_name: gateway_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  # 3. RabbitMQ: Asynchronous task processing (Celery) ka broker
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: gateway_rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"   # Main Celery queue communication port
+      - "15672:15672" # Dashboard Web UI access karne ke liye
+    restart: unless-stopped
+
+  # 4. ClickHouse: High-volume analytics aur real-time logs ke liye
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest-alpine
+    container_name: gateway_clickhouse
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse_pass
+      CLICKHOUSE_DB: logs_db
+    ports:
+      - "8123:8123"   # HTTP client connection (FastAPI/Python connection ke liye)
+      - "9000:9000"   # Native port
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  redis_data:
+  clickhouse_data:
