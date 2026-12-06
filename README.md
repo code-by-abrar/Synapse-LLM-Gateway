@@ -28,7 +28,10 @@ Point any OpenAI client at `/v1/chat/completions` with a gateway key and the gat
 
 ## Demo
 
-https://github.com/user-attachments/assets/29769f61-c391-4d13-af49-ef7a7915b49f
+
+https://github.com/user-attachments/assets/1928cffc-a2f5-4f82-8d27-2059aaec6af4
+
+
 
 <p align="center"><sub>60-second walkthrough (1920×1080, 16:9): sign-up → API key → Groq request → failover to Gemini → rate limiting → analytics</sub></p>
 
