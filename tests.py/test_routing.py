@@ -206,3 +206,57 @@ async def test_gateway_circuit_breaker(async_client):
     assert res5.json()["choices"][0]["message"]["content"] == "Groq is back!"
     assert router_instance.primary_breaker.state == "CLOSED"
     assert router_instance.primary_breaker.failure_count == 0
+
+async def test_gateway_rejects_stream_requests(async_client):
+    """
+    stream=true must get a clear 400 rather than silently failing over to Gemini.
+    """
+    api_key = await create_test_api_key(async_client, "stream@example.com")
+    headers = {"Authorization": f"Bearer {api_key}"}
+
+    payload = {
+        "model": "llama3-8b-8192",
+        "messages": [{"role": "user", "content": "Stream please"}],
+        "stream": True
+    }
+    response = await async_client.post("/v1/chat/completions", json=payload, headers=headers)
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "Streaming is not supported" in response.json()["detail"]
+
+async def test_cache_key_includes_generation_params():
+    """
+    Any parameter that changes the output must change the cache key.
+    """
+    from app.schemas.llm_schemas import ChatCompletionRequest
+    from app.services.cache_service import generate_cache_key
+
+    base = {"model": "llama3-8b-8192", "messages": [{"role": "user", "content": "hi"}]}
+    base_key = generate_cache_key(1, ChatCompletionRequest(**base))
+
+    variants = [
+        {"stop": ["\n"]},
+        {"n": 2},
+        {"presence_penalty": 0.5},
+        {"frequency_penalty": 0.5},
+        {"temperature": 0.2},
+        {"model": "other-model"},
+    ]
+    for extra in variants:
+        key = generate_cache_key(1, ChatCompletionRequest(**{**base, **extra}))
+        assert key != base_key, f"cache key ignores {list(extra)[0]}"
+
+async def test_gateway_rejects_tool_requests(async_client):
+    """
+    tools must get a clear 400 instead of being silently dropped.
+    """
+    api_key = await create_test_api_key(async_client, "tools@example.com")
+    headers = {"Authorization": f"Bearer {api_key}"}
+
+    payload = {
+        "model": "llama3-8b-8192",
+        "messages": [{"role": "user", "content": "What's the weather?"}],
+        "tools": [{"type": "function", "function": {"name": "get_weather", "parameters": {}}}]
+    }
+    response = await async_client.post("/v1/chat/completions", json=payload, headers=headers)
+    assert response.status_code == status.HTTP_400_BAD_REQUEST
+    assert "Tool calling is not supported" in response.json()["detail"]

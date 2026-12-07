@@ -19,6 +19,10 @@ def generate_cache_key(user_id: int, payload: ChatCompletionRequest) -> str:
         "temperature": payload.temperature,
         "max_tokens": payload.max_tokens,
         "top_p": payload.top_p,
+        "n": payload.n,
+        "stop": payload.stop,
+        "presence_penalty": payload.presence_penalty,
+        "frequency_penalty": payload.frequency_penalty,
     }
     # Canonical serialization
     serialized_payload = json.dumps(payload_dict, sort_keys=True)

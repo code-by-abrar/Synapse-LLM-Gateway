@@ -17,6 +17,13 @@ class ChatCompletionRequest(BaseModel):
     presence_penalty: Optional[float] = 0.0
     frequency_penalty: Optional[float] = 0.0
     user: Optional[str] = None
+    # Tool calling is not supported yet. These fields are declared only so the
+    # gateway can reject them explicitly; otherwise pydantic would drop them
+    # silently and the model would answer as if no tools were defined.
+    tools: Optional[Any] = Field(default=None, exclude=True)
+    tool_choice: Optional[Any] = Field(default=None, exclude=True)
+    functions: Optional[Any] = Field(default=None, exclude=True)
+    function_call: Optional[Any] = Field(default=None, exclude=True)
 
 class ChatCompletionChoiceMessage(BaseModel):
     role: str

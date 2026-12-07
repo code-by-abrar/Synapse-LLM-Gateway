@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from app.schemas.llm_schemas import ChatCompletionRequest, ChatCompletionResponse
 from app.api.dependencies import get_current_api_key
 from app.models.pg_models import APIKey
@@ -14,6 +14,22 @@ async def chat_completions(
     response: Response,
     api_key: APIKey = Depends(get_current_api_key)
 ):
+    # The gateway buffers the full upstream response, so it cannot stream yet.
+    # Reject explicitly instead of forwarding stream=true upstream, where the SSE
+    # body would fail JSON parsing and trigger a spurious failover.
+    if payload.stream:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Streaming is not supported yet. Send the request with stream=false."
+        )
+
+    # Tool calling is not supported yet: fail loudly rather than drop the tools.
+    if any(f is not None for f in (payload.tools, payload.tool_choice, payload.functions, payload.function_call)):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Tool calling is not supported yet. Remove tools, tool_choice, functions and function_call from the request."
+        )
+
     t0 = time.perf_counter()
     user_id = api_key.user_id
     
